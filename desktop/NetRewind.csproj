@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>../ui-build/NetRewind.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Authors>Marwan-verse</Authors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16"/>
+    <PackageReference Include="SQLitePCLRaw.bundle_winsqlite3" Version="2.1.11"/>
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2"/>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50"/>
+    <EmbeddedResource Include="../ui-build/index.html" LogicalName="NetRewind.index.html" />
+  </ItemGroup>
+</Project>

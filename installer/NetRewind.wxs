@@ -1,0 +1,25 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="NetRewind" Manufacturer="Marwan-verse" Version="1.0.0" Language="1033"
+           UpgradeCode="F25ADD8F-3C36-4681-B3AE-48AA7A2B0D36" Scope="perUser">
+    <SummaryInformation Description="Local bandwidth monitor for Windows" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of NetRewind is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="NetRewind.ico" SourceFile="ui-build/NetRewind.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="NetRewind.ico"/>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLDIR" Name="NetRewind Desktop">
+        <Component Id="Desktop" Guid="862C657C-73D0-4A66-B25E-B52F732CACD5">
+          <RegistryValue Root="HKCU" Key="Software\Marwan-verse\NetRewind" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+          <File Id="Exe" Source="dist/portable/NetRewind.exe">
+            <Shortcut Id="Launch" Directory="ProgramMenuFolder" Name="NetRewind" WorkingDirectory="INSTALLDIR" Icon="NetRewind.ico" />
+          </File>
+          <File Id="Notices" Source="dist/portable/Notices.txt" />
+          <File Id="Guide" Source="dist/portable/Getting-started.txt" />
+          <RemoveFolder Id="RemoveApp" Directory="INSTALLDIR" On="uninstall"/>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Application" Title="NetRewind" Level="1"><ComponentRef Id="Desktop" /></Feature>
+  </Package>
+</Wix>

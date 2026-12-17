@@ -1,0 +1,10 @@
+node_modules/
+dist/
+**/bin/
+**/obj/
+test-results/
+*.user
+*.db*
+.vs/
+artifacts/
+ui-build/

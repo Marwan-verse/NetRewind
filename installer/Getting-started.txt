@@ -1,0 +1,29 @@
+NETREWIND 1.0  |  WINDOWS X64
+=============================
+
+Open NetRewind.exe to start recording adapter totals. The portable and installed
+copies use the same local history. Only one recording window runs at a time.
+
+Choose Enable app tracking to count TCP and UDP by application for this session.
+This requests Windows administrator approval for a separate helper. Cancel to
+keep recording device totals. Earlier totals cannot be split by app afterward.
+
+Use the 5m, 1h, 6h or 24h control. Click a spike or drag the timeline slider.
+Inspect the ranked apps underneath, then choose Go live. Opening an upload
+alert jumps to its time. Reports exports daily and weekly usage to CSV.
+
+Settings controls alerts, history retention and what the close button does.
+By default, closing the window leaves the recorder running in the system tray.
+Right-click its icon and select Quit NetRewind to stop. Quit before updating.
+
+Explore sample data shows a simulated day without mixing it into real history.
+Returning to the live view is always available. The separate HTML demo never
+reads device data. No app attribution is available before recording starts.
+
+The database is in %LOCALAPPDATA%\NetRewind\usage.db. Use Settings > Clear
+history to remove measurements and alerts. Exported CSV files remain separate.
+Uninstalling the desktop program leaves this history in place.
+
+Requires Microsoft Edge WebView2 Runtime. All other runtime files are bundled.
+https://developer.microsoft.com/microsoft-edge/webview2/
+https://github.com/Marwan-verse/NetRewind
